@@ -9,13 +9,7 @@ from typing import Any
 def raise_duplicate_keys(
         ordered_pairs: list[tuple[str, Any]],
 ) -> dict[str, Any]:
-    d = {}
-    for key, val in ordered_pairs:
-        if key in d:
-            raise ValueError(f'Duplicate key: {key}')
-        else:
-            d[key] = val
-    return d
+    pass
 
 
 def main(argv: Sequence[str] | None = None) -> int:

@@ -20,21 +20,7 @@ class Requirement:
 
     @property
     def name(self) -> bytes:
-        assert self.value is not None, self.value
-        name = self.value.lower()
-        for egg in (b'#egg=', b'&egg='):
-            if egg in self.value:
-                return name.partition(egg)[-1]
-
-        m = self.UNTIL_SEP.match(name)
-        assert m is not None
-
-        name = m.group()
-        m = self.UNTIL_COMPARISON.search(name)
-        if not m:
-            return name
-
-        return name[:m.start()]
+        pass
 
     def __lt__(self, requirement: Requirement) -> bool:
         # \n means top of file comment, so always return True,

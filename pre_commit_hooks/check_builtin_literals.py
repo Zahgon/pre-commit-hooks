@@ -34,23 +34,10 @@ class Visitor(ast.NodeVisitor):
         self._disallowed = BUILTIN_TYPES.keys() - ignore
 
     def _check_dict_call(self, node: ast.Call) -> bool:
-        return self.allow_dict_kwargs and bool(node.keywords)
+        pass
 
     def visit_Call(self, node: ast.Call) -> None:
-        if (
-            # Ignore functions that are object attributes (`foo.bar()`).
-            # Assume that if the user calls `builtins.list()`, they know what
-            # they're doing.
-            isinstance(node.func, ast.Name) and
-            node.func.id in self._disallowed and
-            (node.func.id != 'dict' or not self._check_dict_call(node)) and
-            not node.args
-        ):
-            self.builtin_type_calls.append(
-                Call(node.func.id, node.lineno, node.col_offset),
-            )
-
-        self.generic_visit(node)
+        pass
 
 
 def check_file(
@@ -67,7 +54,7 @@ def check_file(
 
 
 def parse_ignore(value: str) -> set[str]:
-    return set(value.split(','))
+    pass
 
 
 def main(argv: Sequence[str] | None = None) -> int:
